@@ -1,0 +1,21 @@
+<svg width="140" height="140" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="et-sunrise" x1="18" y1="20" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFB86A"/>
+      <stop offset="0.45" stop-color="#FF7A18"/>
+      <stop offset="1" stop-color="#E24A00"/>
+    </linearGradient>
+    <linearGradient id="et-glow" x1="30" y1="26" x2="118" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF2E4"/>
+      <stop offset="1" stop-color="#FFD7B0"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="124" height="124" rx="30" fill="url(#et-sunrise)"/>
+  <rect x="18" y="18" width="104" height="104" rx="26" fill="url(#et-glow)" opacity="0.9"/>
+  <circle cx="98" cy="46" r="14" fill="#FF7A18"/>
+  <circle cx="98" cy="46" r="8" fill="#FFF2E4"/>
+  <path d="M40 96V44H88" stroke="#1C1A18" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 70H78" stroke="#1C1A18" stroke-width="10" stroke-linecap="round"/>
+  <path d="M54 96H100" stroke="#1C1A18" stroke-width="10" stroke-linecap="round"/>
+  <path d="M100 96V62" stroke="#1C1A18" stroke-width="10" stroke-linecap="round"/>
+</svg>

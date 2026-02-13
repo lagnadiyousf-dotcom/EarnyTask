@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>{{ family.name }} analytics</h2>
+    <p class="muted">Track the momentum of your household over time.</p>
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-number">{{ total }}</div>
+            <div class="stat-label">Total chores</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">{{ completed }}</div>
+            <div class="stat-label">Completed</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">{{ approved }}</div>
+            <div class="stat-label">Approved + paid</div>
+        </div>
+    </div>
+</section>
+
+{% if not is_premium %}
+<section class="card premium-section">
+    <div class="premium-header">
+        <div>
+            <h3>Unlock advanced analytics</h3>
+            <p class="muted">Premium adds completion trends, streaks, and earnings over time. Visit Plans to upgrade.</p>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if is_premium %}
+<section class="card">
+    <h3>Premium insights</h3>
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-number">{{ completed }}</div>
+            <div class="stat-label">Weekly streak</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">{{ approved }}</div>
+            <div class="stat-label">Paid streak</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">${{ "%.2f"|format(approved * 2) }}</div>
+            <div class="stat-label">Estimated earnings</div>
+        </div>
+    </div>
+</section>
+
+<section class="card">
+    <h3>Streaks + achievements</h3>
+    <div class="streak-grid">
+        {% for child in children %}
+            <div class="streak-card">
+                <div class="streak-header">
+                    <div class="avatar">{{ child.name[:1]|upper }}</div>
+                    <div>
+                        <div class="streak-name">{{ child.name }}</div>
+                        <div class="muted">{{ streaks.get(child.id, 0) }} day streak</div>
+                    </div>
+                </div>
+                <div class="badge-row">
+                    {% for badge in achievements.get(child.id, []) %}
+                        <span class="badge">{{ badge.title }}</span>
+                    {% else %}
+                        <span class="muted">No achievements yet.</span>
+                    {% endfor %}
+                </div>
+            </div>
+        {% else %}
+            <p class="muted">Add children to see streaks.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

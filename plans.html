@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Choose your plan</h2>
+    <p class="muted">Free covers the basics. Premium unlocks everything for families who want more structure.</p>
+    <div class="premium-grid">
+        <div class="premium-card">
+            <div class="premium-title">Free</div>
+            <ul>
+                <li>{{ free_limits.children }} child profile</li>
+                <li>{{ free_limits.templates }} chore templates</li>
+                <li>Basic analytics</li>
+                <li>Manual rollover</li>
+            </ul>
+        </div>
+        <div class="premium-card highlight">
+            <div class="premium-title">Premium · $2/month</div>
+            <ul>
+                <li>Unlimited children + templates</li>
+                <li>Advanced analytics, streaks</li>
+                <li>Auto recurring rollover</li>
+                <li>Family roles + invite controls</li>
+            </ul>
+            {% if is_premium %}
+                <button class="btn ghost" disabled>Subscription Active</button>
+            {% else %}
+                <form action="{{ url_for('create_checkout') }}" method="POST">
+                    <button class="btn accent">Upgrade to Premium</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

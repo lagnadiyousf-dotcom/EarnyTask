@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="landing-hero">
+    <div>
+        <p class="eyebrow">EarnyTask</p>
+        <h1>Chores that feel fair. Rewards that actually stick.</h1>
+        <p class="muted">Turn routines into momentum with clear goals, smart recurring chores, and a parent dashboard that keeps everyone aligned.</p>
+        <div class="landing-cta">
+            <a class="btn accent" href="{{ url_for('signup') }}">Create account</a>
+            <a class="btn ghost" href="{{ url_for('plans') }}">View plans</a>
+            <a class="btn ghost" href="{{ url_for('login') }}">Log in</a>
+        </div>
+    </div>
+    <div class="landing-card">
+        <div class="landing-card-header">
+            <div class="avatar">CP</div>
+            <div>
+                <div class="landing-card-title">Weekly overview</div>
+                <div class="muted">Family progress at a glance</div>
+            </div>
+        </div>
+        <div class="landing-metric">
+            <span>Chores completed</span>
+            <strong>18</strong>
+        </div>
+        <div class="landing-metric">
+            <span>Streaks active</span>
+            <strong>4</strong>
+        </div>
+        <div class="landing-metric">
+            <span>Goals funded</span>
+            <strong>$42.00</strong>
+        </div>
+    </div>
+</section>
+
+<section class="feature-grid">
+    <div class="feature-card">
+        <h3>Recurring chores, no chaos</h3>
+        <p class="muted">Set it once. Premium families get auto‑rollover so the week refreshes itself.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Motivation that feels good</h3>
+        <p class="muted">Goals, streaks, and achievements make follow‑through visible.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Parent‑level visibility</h3>
+        <p class="muted">See approvals, payouts, and patterns from a clean dashboard.</p>
+    </div>
+</section>
+
+<section class="steps card">
+    <h3>How it works</h3>
+    <div class="steps-grid">
+        <div class="step">
+            <div class="step-number">1</div>
+            <div>
+                <strong>Create a family</strong>
+                <p class="muted">Add kids, set goals, and choose your plan.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <div>
+                <strong>Assign smart chores</strong>
+                <p class="muted">Recurring tasks with clear values and due dates.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <div>
+                <strong>Approve and celebrate</strong>
+                <p class="muted">Track progress, streaks, and achievements.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="price-grid">
+    <div class="price-card">
+        <h3>Free</h3>
+        <p class="muted">Get started with the essentials.</p>
+        <ul>
+            <li>1 child profile</li>
+            <li>3 chore templates</li>
+            <li>Basic analytics</li>
+        </ul>
+    </div>
+    <div class="price-card highlight">
+        <h3>Premium</h3>
+        <p class="muted">All the tools to keep families consistent.</p>
+        <ul>
+            <li>Unlimited kids + templates</li>
+            <li>Auto recurring rollover</li>
+            <li>Streaks + achievements</li>
+            <li>Family roles + invites</li>
+        </ul>
+        <a class="btn accent" href="{{ url_for('plans') }}">See premium</a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="grid two">
+    <div class="card">
+        <h2>Your families</h2>
+        <p class="muted">Switch between households or create a new one.</p>
+        <div class="family-list">
+            {% for family in families %}
+                <div class="family-row">
+                    <div>
+                        <div class="family-name">{{ family.name }}</div>
+                        <div class="muted">Created {{ family.created_at.strftime("%b %d, %Y") }}</div>
+                    </div>
+                    <a class="btn small" href="{{ url_for('select_family', family_id=family.id) }}">Open</a>
+                </div>
+            {% else %}
+                <p class="muted">No families yet. Create your first one.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Create a family</h2>
+        <form class="form-stack" method="POST" action="{{ url_for('families') }}">
+            <input type="text" name="name" placeholder="Family name" required>
+            <button class="btn accent">Create family</button>
+        </form>
+    </div>
+</section>
+
+<section class="card premium-section">
+    <h3>Premium family tools</h3>
+    <p class="muted">Premium families get advanced roles, invite controls, and shared analytics.</p>
+    <div class="premium-grid">
+        <div class="premium-card">
+            <div class="premium-title">Free Plan</div>
+            <ul>
+                <li>Single owner</li>
+                <li>Manual member add</li>
+                <li>Basic family view</li>
+            </ul>
+        </div>
+        <div class="premium-card highlight">
+            <div class="premium-title">Premium</div>
+            <ul>
+                <li>Invite links</li>
+                <li>Custom roles</li>
+                <li>Shared analytics</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+{% if is_premium %}
+<section class="card">
+    <h3>Invite links</h3>
+    <form class="form-inline" method="POST" action="{{ url_for('create_invite') }}">
+        <select name="role">
+            <option value="parent">Parent</option>
+            <option value="child">Child</option>
+        </select>
+        <button class="btn accent">Create invite</button>
+    </form>
+    <div class="family-list">
+        {% for invite in invites %}
+            <div class="family-row">
+                <div>
+                    <div class="family-name">/{{ invite.token }}</div>
+                    <div class="muted">Role: {{ invite.role }} · Expires {{ invite.expires_at.strftime("%b %d") }}</div>
+                </div>
+                <span class="btn small ghost">Copy URL manually</span>
+            </div>
+        {% else %}
+            <p class="muted">No invites yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

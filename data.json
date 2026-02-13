@@ -1,0 +1,50 @@
+{
+    "children": [
+        {
+            "id": 1,
+            "name": "youssef",
+            "balance": 100.0,
+            "savings_goal": {
+                "name": "LEGO Set",
+                "target": 50.0
+            }
+        },
+        {
+            "id": 2,
+            "name": "anis",
+            "balance": 148.0,
+            "savings_goal": {
+                "name": "LEGO Set",
+                "target": 50.0
+            }
+        },
+        {
+            "id": 3,
+            "name": "mama",
+            "balance": 5.0,
+            "savings_goal": {
+                "name": "LEGO Set",
+                "target": 50.0
+            }
+        }
+    ],
+    "chores": [
+        {
+            "id": 1,
+            "child_id": 2,
+            "title": "wash dishes",
+            "value": 25.0,
+            "status": "approved"
+        },
+        {
+            "id": 2,
+            "child_id": 3,
+            "title": "walk the dog",
+            "value": 5.0,
+            "status": "approved"
+        }
+    ],
+    "settings": {
+        "is_premium": true
+    }
+}

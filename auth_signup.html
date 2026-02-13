@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth">
+    <div class="card auth-card">
+        <h2>Create your account</h2>
+        <p class="muted">Set up a family workspace in minutes.</p>
+        <form class="form-stack" method="POST" action="{{ url_for('signup') }}">
+            <input type="text" name="name" placeholder="Full name">
+            <input type="email" name="email" placeholder="Email address" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button class="btn accent">Create account</button>
+        </form>
+        <p class="muted">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <div>
+        <h1>{{ family.name }}</h1>
+        <p class="muted">Run chores like a studio: clear goals, repeatable workflows, real rewards.</p>
+        {% if is_premium %}
+            <div class="pill premium">Premium Active</div>
+        {% else %}
+            <div class="pill">Free Plan</div>
+        {% endif %}
+    </div>
+    <div class="hero-actions">
+        {% if is_premium %}
+            <button class="btn ghost" disabled>Subscription Active</button>
+        {% endif %}
+        <a href="{{ url_for('rollover_chores') }}" class="btn ghost">Generate Next Cycle</a>
+    </div>
+</section>
+
+<section class="card premium-section">
+    <div class="premium-header">
+        <div>
+            <h3>Premium Features</h3>
+            <p class="muted">Upgrade from the Plans tab to unlock everything below.</p>
+        </div>
+    </div>
+    <div class="premium-grid">
+        <div class="premium-card">
+            <div class="premium-title">Free Plan</div>
+            <ul>
+                <li>{{ free_limits.children }} child profile</li>
+                <li>{{ free_limits.templates }} chore templates</li>
+                <li>Basic analytics</li>
+                <li>Manual chore rollover</li>
+                <li>Simple notifications</li>
+            </ul>
+        </div>
+        <div class="premium-card highlight">
+            <div class="premium-title">Premium</div>
+            <ul>
+                <li>Unlimited children</li>
+                <li>Unlimited templates</li>
+                <li>Advanced analytics + insights</li>
+                <li>Auto recurring rollover</li>
+                <li>Streaks + achievements</li>
+                <li>Family roles + invite controls</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="grid two">
+    <div class="card">
+        <h3>Kids + Goals</h3>
+        <div class="kids">
+            {% for kid in children %}
+                <div class="kid">
+                    <div class="kid-header">
+                        <div>
+                            <div class="kid-name">{{ kid.name }}</div>
+                            <div class="muted">{{ kid.goal_name }} · ${{ "%.2f"|format(kid.goal_amount) }}</div>
+                        </div>
+                        <div class="kid-balance">${{ "%.2f"|format(kid.balance) }}</div>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-fill" style="width: {{ ((kid.balance / kid.goal_amount * 100) if kid.goal_amount else 0)|int }}%;"></div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <form class="form-inline" action="{{ url_for('add_child') }}" method="POST">
+            <input type="text" name="name" placeholder="Child name" required>
+            <input type="text" name="goal_name" placeholder="Goal name">
+            <input type="number" name="goal_amount" placeholder="Goal amount" step="0.5">
+            {% if not is_premium and children|length >= free_limits.children %}
+                <button class="btn" disabled>Upgrade to add more</button>
+            {% else %}
+                <button class="btn">Add child</button>
+            {% endif %}
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>In-app updates</h3>
+        <div class="notes">
+            {% for note in notifications %}
+                <div class="note">
+                    <div class="note-text">{{ note.message }}</div>
+                    <div class="note-time">{{ note.created_at.strftime("%b %d, %H:%M") }}</div>
+                </div>
+            {% else %}
+                <p class="muted">No notifications yet. Activity will show here.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="card">
+    <h3>Recurring chore templates</h3>
+    <div class="table">
+        <div class="table-head">
+            <span>Chore</span>
+            <span>Value</span>
+            <span>Repeat</span>
+            <span>Assigned</span>
+        </div>
+        {% for template in templates %}
+            <div class="table-row">
+                <span>{{ template.title }}</span>
+                <span>${{ "%.2f"|format(template.value) }}</span>
+                <span>{{ template.recurrence }}</span>
+                <span>
+                    {% if template.assigned_child_id %}
+                        {% for kid in children %}
+                            {% if kid.id == template.assigned_child_id %}
+                                {{ kid.name }}
+                            {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        Unassigned
+                    {% endif %}
+                </span>
+            </div>
+        {% else %}
+            <p class="muted">No templates yet. Create one below.</p>
+        {% endfor %}
+    </div>
+
+    <form class="form-inline" action="{{ url_for('add_chore_template') }}" method="POST">
+        <input type="text" name="title" placeholder="Chore title" required>
+        <input type="number" name="value" placeholder="Value" step="0.5" required>
+        <select name="recurrence">
+            <option value="daily">Daily</option>
+            <option value="weekly" selected>Weekly</option>
+            <option value="monthly">Monthly</option>
+        </select>
+        <select name="assigned_child_id">
+            <option value="">Unassigned</option>
+            {% for kid in children %}
+                <option value="{{ kid.id }}">{{ kid.name }}</option>
+            {% endfor %}
+        </select>
+        {% if not is_premium and templates|length >= free_limits.templates %}
+            <button class="btn" disabled>Upgrade to add more</button>
+        {% else %}
+            <button class="btn">Add template</button>
+        {% endif %}
+    </form>
+</section>
+
+<section class="card">
+    <h3>Active chores</h3>
+    <div class="table">
+        <div class="table-head">
+            <span>Chore</span>
+            <span>Due</span>
+            <span>Status</span>
+            <span>Action</span>
+        </div>
+        {% for chore in chores %}
+            <div class="table-row">
+                <span>{{ chore.template.title }}</span>
+                <span>{{ chore.due_date.strftime("%b %d") }}</span>
+                <span class="status {{ chore.status }}">{{ chore.status }}</span>
+                <span class="actions">
+                    {% if chore.status == 'pending' %}
+                        <a class="btn small" href="{{ url_for('chore_action', instance_id=chore.id, action='complete') }}">Mark done</a>
+                    {% elif chore.status == 'completed' %}
+                        <a class="btn small accent" href="{{ url_for('chore_action', instance_id=chore.id, action='approve') }}">Approve</a>
+                    {% else %}
+                        <span class="muted">Paid</span>
+                    {% endif %}
+                </span>
+            </div>
+        {% else %}
+            <p class="muted">No active chores yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
